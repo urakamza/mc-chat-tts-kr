@@ -31,8 +31,8 @@ public class EdgeTTSEngine {
     private static final String CHROMIUM_MAJOR    = "143";
     private static final String SEC_MS_GEC_VER    = "1-" + CHROMIUM_VERSION;
     private static final String WSS_BASE =
-        "wss://speech.platform.bing.com/consumer/speech/synthesize/" +
-        "readaloud/edge/v1?TrustedClientToken=" + TOKEN;
+        "wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1" +
+        "?Ocp-Apim-Subscription-Key=" + TOKEN;
 
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
@@ -181,7 +181,15 @@ public class EdgeTTSEngine {
             MCChatTTS.LOGGER.warn("Edge TTS 타임아웃");
             return null;
         } catch (ExecutionException e) {
-            MCChatTTS.LOGGER.error("Edge TTS 실패: {}", e.getCause().toString());
+            Throwable cause = e.getCause();
+            while (cause instanceof java.util.concurrent.CompletionException && cause.getCause() != null)
+                cause = cause.getCause();
+
+            if (cause instanceof java.net.http.WebSocketHandshakeException handshake) {
+                MCChatTTS.LOGGER.error("Edge TTS 연결 실패: HTTP {}", handshake.getResponse().statusCode());
+            } else {
+                MCChatTTS.LOGGER.error("Edge TTS 실패: {}", cause.toString());
+            }
             return null;
         } catch (Exception e) {
             MCChatTTS.LOGGER.error("Edge TTS 실패: {}", e.getMessage());

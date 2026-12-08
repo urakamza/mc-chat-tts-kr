@@ -26,7 +26,7 @@
 
 ## 요구사항
 
-- Minecraft 26.1 ~ 26.3
+- Minecraft 26.1 ~ 26.4
 - Java 25
 - Fabric Loader
 
@@ -64,7 +64,7 @@ A client-side Fabric mod that reads Minecraft chat aloud using Korean text-to-sp
 
 ## Requirements
 
-- Minecraft 26.1–26.3
+- Minecraft 26.1–26.4
 - Java 25
 - Fabric Loader
 
