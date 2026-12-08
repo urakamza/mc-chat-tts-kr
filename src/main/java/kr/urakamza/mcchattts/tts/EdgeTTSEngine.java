@@ -31,8 +31,8 @@ public class EdgeTTSEngine {
     private static final String CHROMIUM_MAJOR    = "143";
     private static final String SEC_MS_GEC_VER    = "1-" + CHROMIUM_VERSION;
     private static final String WSS_BASE =
-        "wss://speech.platform.bing.com/consumer/speech/synthesize/" +
-        "readaloud/edge/v1?TrustedClientToken=" + TOKEN;
+        "wss://api.msedgeservices.com/tts/cognitiveservices/websocket/v1" +
+        "?Ocp-Apim-Subscription-Key=" + TOKEN;
 
 
     private static final HttpClient CLIENT = HttpClient.newBuilder()
