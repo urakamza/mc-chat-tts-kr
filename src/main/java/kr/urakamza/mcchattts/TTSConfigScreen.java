@@ -457,24 +457,22 @@ public final class TTSConfigScreen extends Screen {
         }
 
         @Override
-        protected void extractWidgetRenderState(GuiGraphicsExtractor g, int mx, int my, float delta) {
+        protected void extractWidgetRenderState(GuiGraphicsExtractor g) {
             if (popup) g.nextStratum();
             g.fill(getX(), getY(), getRight(), getBottom(), popup ? 0xFF171717 : 0x66000000);
             if (popup) g.outline(getX(), getY(), getWidth(), getHeight(), 0xFF999999);
             g.enableScissor(getX(), getY(), getRight() - 8, getBottom());
-            int mouseX = isMouseOver(mx, my) && (popup || dropdown == null) ? mx : -10000;
-            int mouseY = mouseX == -10000 ? -10000 : my;
             for (Label label : labels) {
                 int y = getY() + label.y() - (int) scrollAmount();
                 if (y + 10 > getY() && y < getBottom()) g.text(font, label.text(), getX() + 6, y, label.color(), true);
             }
             for (AbstractWidget widget : widgets) {
                 if (widget.getBottom() > getY() && widget.getY() < getBottom()) {
-                    widget.extractRenderState(g, mouseX, mouseY, delta);
+                    widget.extractRenderState(g);
                 }
             }
             g.disableScissor();
-            extractScrollbar(g, mx, my);
+            extractScrollbar(g);
         }
 
         @Override
@@ -567,8 +565,8 @@ public final class TTSConfigScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float delta) {
-        super.extractRenderState(graphics, mouseX, mouseY, delta);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
         centered(graphics, title.getString(), 9, 0xFFFFFFFF);
         String status = error.isEmpty() ? "저장하면 적용됩니다. Esc: 취소" : error;
         graphics.textWithWordWrap(font, Component.literal(status), left, height - 55,
